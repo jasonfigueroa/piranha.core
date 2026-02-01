@@ -1,12 +1,12 @@
 var gulp = require('gulp'),
-    sass = require('gulp-sass')
-    cssmin = require("gulp-cssmin")
+    sass = require('gulp-sass'),
+    cleanCSS = require("gulp-clean-css"),
     rename = require("gulp-rename");
 
 gulp.task('min', function (done) {
     gulp.src('assets/scss/style.scss')
         .pipe(sass().on('error', sass.logError))
-        .pipe(cssmin())
+        .pipe(cleanCSS())
         .pipe(rename({
             suffix: ".min"
         }))
